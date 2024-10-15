@@ -1,29 +1,29 @@
 import React, { useState } from 'react';
 import { ApolloClient, InMemoryCache, ApolloProvider } from '@apollo/client';
-import ActivityList from './components/ActivityList';
-import './App.css'; // Import CSS for styling
+import ActivityList from './components/ActivityList/ActivityList';
+import './App.css';
+import SearchInput from './components/SearchInput/SearchInput';
+import useDebounce from './hooks/useDebounce';
 
-// Initialize Apollo Client
 const client = new ApolloClient({
-  uri: 'http://localhost:4000/graphql', // Replace with your server URL
+  uri: 'http://localhost:4000/graphql',
   cache: new InMemoryCache(),
 });
 
-// Main App component
 const App = () => {
   const [searchTerm, setSearchTerm] = useState('');
+  const debouncedSearchTerm = useDebounce(searchTerm, 300);
+
+  const handleSearchChange = (e) => {
+    setSearchTerm(e.target.value);
+  };
 
   return (
     <ApolloProvider client={client}>
       <div>
         <h1>Activity Search</h1>
-        <input
-          type="text"
-          placeholder="Search for activities..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-        <ActivityList keyword={searchTerm} />
+        <SearchInput value={searchTerm} onChange={handleSearchChange} />
+        <ActivityList keyword={debouncedSearchTerm} />
       </div>
     </ApolloProvider>
   );
