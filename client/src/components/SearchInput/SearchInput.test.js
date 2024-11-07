@@ -10,7 +10,6 @@ test('renders the search input field', () => {
 
 test('renders the search input field with initial value', () => {
   render(<SearchInput value="test" onChange={() => {}} />);
-
   const inputElement = screen.getByDisplayValue('test');
   expect(inputElement).toBeInTheDocument();
 });
