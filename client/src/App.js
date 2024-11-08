@@ -1,32 +1,18 @@
-import React, { useState } from 'react';
-import { ApolloClient, InMemoryCache, ApolloProvider } from '@apollo/client';
-import ActivityList from './components/ActivityList/ActivityList';
+import React from 'react';
 import './App.css';
-import SearchInput from './components/SearchInput/SearchInput';
-import useDebounce from './hooks/useDebounce';
-
-const client = new ApolloClient({
-  uri: 'http://localhost:4000/graphql',
-  cache: new InMemoryCache(),
-});
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
+import Activities from './components/Activities/Activities';
+import ActivityDetail from './components/ActivityDetail/ActivityDetail';
 
 const App = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const debouncedSearchTerm = useDebounce(searchTerm, 300);
-
-  const handleSearchChange = (e) => {
-    setSearchTerm(e.target.value);
-  };
-
   return (
-    <ApolloProvider client={client}>
-      <div>
-        <h1>Activity Search</h1>
-        <SearchInput value={searchTerm} onChange={handleSearchChange} />
-        <ActivityList keyword={debouncedSearchTerm} />
-      </div>
-    </ApolloProvider>
-  );
+    <Router>
+      <Routes>
+        <Route path='/' element={<Activities />} ></Route>
+        <Route path='/:id' element={<ActivityDetail />}></Route>
+      </Routes>
+    </Router>
+  )
 };
 
 export default App;
